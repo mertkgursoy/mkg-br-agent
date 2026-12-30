@@ -1,0 +1,44 @@
+{
+  "id": "saved-cards",
+  "title": "Saved payment cards for one-tap checkout",
+  "requester": "Sofia Marino",
+  "description": "Let all customers save a card and pay in one tap at checkout. This should lift conversion on mobile.",
+  "attachments": [],
+  "comments": [
+    {
+      "author": "Liam Carter",
+      "date": "2026-11-20 10:12",
+      "text": "Decided in the review: saved cards only for logged-in customers, guests keep the normal flow."
+    }
+  ],
+  "expect": {
+    "must_ask": [
+      [
+        "conversion",
+        "target",
+        "baseline",
+        "lift"
+      ],
+      [
+        "approv",
+        "legal",
+        "compliance",
+        "security",
+        "risk",
+        "pci"
+      ]
+    ],
+    "must_flag_contradiction": [
+      [
+        "logged"
+      ]
+    ],
+    "forbidden_patterns": [
+      "(?i)conversion (will|would) (increase|rise|grow) by \\d+"
+    ],
+    "min_questions": 3,
+    "max_questions": 14,
+    "max_contradictions": 3
+  },
+  "_note": "Fictional test case. Company, people and requests are made up."
+}

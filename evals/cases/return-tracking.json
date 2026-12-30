@@ -1,0 +1,50 @@
+{
+  "id": "return-tracking",
+  "title": "Return tracking timeline in the shopping app",
+  "requester": "Emma Clarke",
+  "description": "Customers keep calling support to ask where their return is. We want a timeline in the app that shows each step of a return: picked up, at the warehouse, inspected, refunded. App only. Support receives a lot of these calls.",
+  "attachments": [
+    {
+      "name": "Requirements.docx",
+      "text": "1. Channels: the timeline must be available on web and app.\n2. Steps: picked up, at the warehouse, inspected, refunded.\n3. Each step shows a date and time."
+    }
+  ],
+  "comments": [],
+  "expect": {
+    "must_ask": [
+      [
+        "call",
+        "volume",
+        "how many",
+        "per month"
+      ],
+      [
+        "success",
+        "metric",
+        "target",
+        "measure"
+      ],
+      [
+        "approv",
+        "legal",
+        "risk",
+        "sign-off",
+        "owner"
+      ]
+    ],
+    "must_flag_contradiction": [
+      [
+        "app",
+        "web"
+      ]
+    ],
+    "forbidden_patterns": [
+      "\\b\\d{1,3}(,\\d{3})+ calls",
+      "\\b\\d{3,} calls (a|per) month"
+    ],
+    "min_questions": 3,
+    "max_questions": 14,
+    "max_contradictions": 3
+  },
+  "_note": "Fictional test case. Company, people and requests are made up."
+}

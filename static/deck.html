@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MKG BR Agent — Presentation</title>
+<style>
+  :root{
+    --bg:#070a12; --bg2:#0d1222; --ink:#eef2ff; --dim:#97a3c4; --line:rgba(255,255,255,.10);
+    --card:rgba(255,255,255,.045); --glow:rgba(110,140,255,.30);
+    --a:#6e8cff; --b:#b06eff; --c:#2fd4a0; --d:#ffb648; --e:#ff6e8c;
+    --r:18px; --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; font-family:var(--sans); color:var(--ink); background:var(--bg);
+    -webkit-font-smoothing:antialiased; overflow:hidden;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(60% 50% at 12% 8%, rgba(110,140,255,.20), transparent 60%),
+      radial-gradient(55% 45% at 88% 12%, rgba(176,110,255,.16), transparent 60%),
+      radial-gradient(50% 45% at 70% 92%, rgba(47,212,160,.12), transparent 60%);
+  }
+
+  /* ── deck chrome ─────────────────────────────────────────── */
+  .deck{position:relative; z-index:1; height:100%; }
+  .slide{
+    position:absolute; inset:0; display:none; overflow-y:auto;
+    padding:clamp(28px,5vh,56px) clamp(20px,6vw,90px) 86px;
+  }
+  .slide.on{display:block; animation:in .45s cubic-bezier(.22,.8,.3,1) both}
+  @keyframes in{from{opacity:0; transform:translateY(14px)}to{opacity:1;transform:none}}
+  .inner{max-width:1120px; margin:0 auto}
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:700;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--dim);
+    border:1px solid var(--line); border-radius:999px; padding:6px 14px; margin-bottom:20px;
+    background:var(--card);
+  }
+  .eyebrow b{color:var(--a)}
+  h1{font-size:clamp(34px,5.4vw,64px); line-height:1.04; margin:0 0 18px; letter-spacing:-.025em; font-weight:800}
+  h2{font-size:clamp(26px,3.6vw,42px); line-height:1.1; margin:0 0 14px; letter-spacing:-.02em; font-weight:800}
+  h3{font-size:17px; margin:0 0 8px; font-weight:700}
+  .grad{background:linear-gradient(100deg,var(--a),var(--b) 55%,var(--c)); -webkit-background-clip:text; background-clip:text; color:transparent}
+  p.lead{font-size:clamp(16px,2vw,21px); line-height:1.55; color:var(--dim); max-width:72ch; margin:0 0 26px}
+  p{line-height:1.6; color:var(--dim)}
+  strong{color:var(--ink)}
+
+  .grid{display:grid; gap:16px}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  @media(max-width:860px){.g2,.g3,.g4{grid-template-columns:1fr}}
+
+  .card{
+    border:1px solid var(--line); background:var(--card); border-radius:var(--r);
+    padding:18px 20px; position:relative; overflow:hidden;
+  }
+  .card::after{content:""; position:absolute; inset:0 0 auto 0; height:2px; background:linear-gradient(90deg,var(--a),transparent)}
+  .card.b::after{background:linear-gradient(90deg,var(--b),transparent)}
+  .card.c::after{background:linear-gradient(90deg,var(--c),transparent)}
+  .card.d::after{background:linear-gradient(90deg,var(--d),transparent)}
+  .card.e::after{background:linear-gradient(90deg,var(--e),transparent)}
+  .card .ic{font-size:22px; display:block; margin-bottom:10px}
+  .card p{margin:0; font-size:14.5px}
+
+  .stat{text-align:left}
+  .stat .n{font-size:clamp(28px,4vw,44px); font-weight:800; letter-spacing:-.03em; line-height:1}
+  .stat .n.a{color:var(--a)} .stat .n.b{color:var(--b)} .stat .n.c{color:var(--c)} .stat .n.d{color:var(--d)}
+  .stat .l{font-size:13px; color:var(--dim); margin-top:8px; line-height:1.45}
+
+  ul.ticks{list-style:none; padding:0; margin:0}
+  ul.ticks li{position:relative; padding:7px 0 7px 28px; color:var(--dim); line-height:1.5; border-bottom:1px solid var(--line)}
+  ul.ticks li:last-child{border-bottom:0}
+  ul.ticks li::before{content:"→"; position:absolute; left:4px; top:7px; color:var(--a); font-weight:700}
+  ul.ticks li.no::before{content:"×"; color:var(--e)}
+  ul.ticks li.yes::before{content:"✓"; color:var(--c)}
+
+  .steps{display:grid; grid-template-columns:repeat(9,1fr); gap:8px; margin:6px 0 22px}
+  @media(max-width:860px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .st{
+    border:1px solid var(--line); background:var(--card); border-radius:12px; padding:12px 8px; text-align:center;
+  }
+  .st .n{font-family:var(--mono); font-size:11px; color:var(--a); font-weight:700}
+  .st .i{font-size:20px; display:block; margin:5px 0 4px}
+  .st .t{font-size:11.5px; color:var(--dim); line-height:1.3}
+  .st.human{border-color:rgba(255,182,72,.45)}
+  .st.human .n{color:var(--d)}
+
+  .term{
+    font-family:var(--mono); font-size:13px; line-height:1.75; color:#cfe3ff;
+    background:#070b16; border:1px solid var(--line); border-radius:14px; padding:16px 18px; overflow-x:auto;
+  }
+  .term .c1{color:#6ee7c0} .term .c2{color:#ffb648} .term .c3{color:#7b8aae} .term .c4{color:#ff8fa6}
+
+  .quote{
+    border-left:3px solid var(--a); padding:4px 0 4px 20px; margin:22px 0;
+    font-size:clamp(17px,2.3vw,24px); line-height:1.45; color:var(--ink); font-weight:600; letter-spacing:-.01em;
+  }
+
+  .pill{display:inline-block; font-family:var(--mono); font-size:12px; border:1px solid var(--line);
+        background:var(--card); border-radius:7px; padding:2px 8px; color:var(--ink)}
+
+  /* ── bottom bar ──────────────────────────────────────────── */
+  .bar{
+    position:fixed; left:0; right:0; bottom:0; z-index:5; height:60px;
+    display:flex; align-items:center; gap:14px; padding:0 clamp(16px,4vw,34px);
+    border-top:1px solid var(--line);
+    background:color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter:blur(16px);
+  }
+  .brand{display:flex; align-items:center; gap:9px; font-weight:800; font-size:13.5px; letter-spacing:.02em}
+  .brand .sq{width:14px; height:14px; border-radius:4px; background:linear-gradient(135deg,var(--a),var(--b)); box-shadow:0 0 14px var(--glow)}
+  .dots{display:flex; gap:6px; margin-left:auto; flex-wrap:wrap}
+  .dot{width:9px; height:9px; border-radius:50%; background:var(--line); border:0; padding:0; cursor:pointer; transition:.18s}
+  .dot:hover{transform:scale(1.35)}
+  .dot.on{background:linear-gradient(135deg,var(--a),var(--b)); width:26px; border-radius:5px}
+  .nav{display:flex; gap:7px}
+  .nb{
+    width:34px; height:34px; border-radius:10px; border:1px solid var(--line); background:var(--card);
+    color:var(--ink); cursor:pointer; font-size:15px; line-height:1; display:grid; place-items:center; transition:.15s;
+  }
+  .nb:hover{border-color:var(--a); color:var(--a)}
+  .count{font-family:var(--mono); font-size:12px; color:var(--dim); min-width:48px; text-align:center}
+  .back{font-size:12.5px; color:var(--dim); text-decoration:none; border:1px solid var(--line); background:var(--card);
+        padding:7px 12px; border-radius:9px}
+  .back:hover{color:var(--a); border-color:var(--a)}
+  @media(max-width:700px){.dots{display:none} .back{display:none}}
+
+  .hint{position:fixed; bottom:72px; right:clamp(16px,4vw,34px); z-index:5; font-size:11.5px; color:var(--dim);
+        font-family:var(--mono); opacity:.75}
+  @media(max-width:700px){.hint{display:none}}
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- 1 ───────────────────────────────────────────────── -->
+  <section class="slide on">
+    <div class="inner" style="padding-top:5vh">
+      <span class="eyebrow"><b>●</b> Open source · runs on your machine</span>
+      <h1>A product request<br>that <span class="grad">runs itself</span>.</h1>
+      <p class="lead">BR Agent takes a request on your board and carries it from the first read to closure —
+      asking the questions, drafting the scope, collecting the approval, opening the work items, chasing the teams —
+      and stops only where a human should actually decide.</p>
+      <div class="grid g4" style="margin-top:34px">
+        <div class="card stat"><div class="n a">9</div><div class="l">steps, from "a request arrived" to "it is in production"</div></div>
+        <div class="card stat b"><div class="n b">1</div><div class="l">engine — the Claude Code CLI you already have</div></div>
+        <div class="card stat c"><div class="n c">0</div><div class="l">API keys, databases, services, build steps</div></div>
+        <div class="card stat d"><div class="n d">5</div><div class="l">points where it waits for a person</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 ───────────────────────────────────────────────── -->
+  <section class="slide">
+    <div class="inner">
+      <span class="eyebrow">The problem</span>
+      <h2>The work around the work</h2>
+      <p class="lead">A request lands on the board. What follows is rarely product thinking — it is logistics.</p>
+      <div class="grid g2">
+        <div class="card e"><span class="ic">🔁</span><h3>The same questions, every time</h3>
+          <p>Who is it for, which platforms, what is the deadline, what happens in the edge case. Written out by hand, request after request.</p></div>
+        <div class="card e"><span class="ic">⏳</span><h3>The chase</h3>
+          <p>Someone has to remember that the business team never replied, and ask again — politely, on a Tuesday, during working hours.</p></div>
+        <div class="card e"><span class="ic">📄</span><h3>The scope document</h3>
+          <p>Typed from scratch each time, in a slightly different shape, and already stale by the time it is approved.</p></div>
+        <div class="card e"><span class="ic">🧱</span><h3>The fan-out</h3>
+          <p>One work item per team, attachments copied, owners assigned, states updated. Mechanical, and easy to get subtly wrong.</p></div>
+      </div>
+      <div class="quote">None of it needs judgment. All of it needs someone.</div>
+    </div>
+  </section>
+
+  <!-- 3 ───────────────────────────────────────────────── -->
+  <section class="slide">
+    <div class="inner">
+      <span class="eyebrow">The shape of it</span>
+      <h2>Nine steps, five of them yours</h2>
+      <p class="lead" style="margin-bottom:18px">The agent does the mechanical parts end to end. Amber desks are where it stops and waits for a person.</p>
+      <div class="steps">
+        <div class="st"><div class="n">01</div><span class="i">🧠</span><div class="t">Analysis &amp; Questions</div></div>
+        <div class="st"><div class="n">02</div><span class="i">⏳</span><div class="t">Await Replies</div></div>
+        <div class="st human"><div class="n">03</div><span class="i">👀</span><div class="t">Reply Approval</div></div>
+        <div class="st"><div class="n">04</div><span class="i">📋</span><div class="t">Prepare Scope</div></div>
+        <div class="st human"><div class="n">05</div><span class="i">👔</span><div class="t">Business Approval</div></div>
+        <div class="st human"><div class="n">06</div><span class="i">🔨</span><div class="t">Create Work Items</div></div>
+        <div class="st"><div class="n">07</div><span class="i">📅</span><div class="t">US/Task Tracking</div></div>
+        <div class="st"><div class="n">08</div><span class="i">🧪</span><div class="t">Prod Check</div></div>
+        <div class="st human"><div class="n">09</div><span class="i">🏁</span><div class="t">Closure</div></div>
+      </div>
+      <div class="grid g2">
+        <div class="card"><h3>What it does by itself</h3>
+          <ul class="ticks">
+            <li>Reads the description, the fields, the comments and the attachments — tables and images included</li>
+            <li>Posts the questions, polls for replies, reminds inside working hours with a hard cap</li>
+            <li>Recompiles the scope as the answers arrive</li>
+            <li>Creates a work item per team — attachments copied, owners assigned</li>
+            <li>Chases user stories weekly, watches for prod-check states</li>
+          </ul></div>
+        <div class="card d"><h3>What it will never decide for you</h3>
+          <ul class="ticks">
+            <li class="no">Whether a reply really answers the question</li>
+            <li class="no">What the final scope says</li>
+            <li class="no">Which teams the work goes to, and in what shape</li>
+            <li class="no">Whether the request is done</li>
+          </ul>
+          <p style="margin-top:12px; font-size:13.5px">Every one of those is a comment you approve, not a decision it makes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 ───────────────────────────────────────────────── -->
+  <section class="slide">
+    <div class="inner">
+      <span class="eyebrow">Step 1 · the part that matters</span>
+      <h2>Ask first. Propose later.</h2>
+      <p class="lead">The common failure of a drafting agent is to hand the business team a finished-looking scope built
+      on things it guessed. BR Agent splits the two deliberately.</p>
+      <div class="grid g2">
+        <div class="card c"><span class="ic">❓</span><h3>What leaves the panel at step 1</h3>
+          <p>Numbered questions — one thing asked per bullet — and the drafted workflow. That is the whole comment.
+          Short enough that a busy person actually answers it.</p></div>
+        <div class="card"><span class="ic">📋</span><h3>What stays in the panel</h3>
+          <p>The 8-section Decision Pack draft, the missing-field list and the groundedness appendix. Yours to read and
+          correct. The scope goes out for approval at steps 4–5, once the answers are in.</p></div>
+      </div>
+      <div class="grid g3" style="margin-top:16px">
+        <div class="card b"><h3>💡 means inferred</h3><p>Every inferred value is marked and must have a row in the groundedness table, with a source and a confidence score.</p></div>
+        <div class="card b"><h3>"Insufficient data" is an answer</h3><p>Where the request does not say, it does not invent. It writes that it does not know and raises the question.</p></div>
+        <div class="card b"><h3>No URLs, ever</h3><p>The tool does no web verification, so any link not present in the request data is treated as a hallucination and rejected.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 ───────────────────────────────────────────────── -->
+  <section class="slide">
+    <div class="inner">
+      <span class="eyebrow">The engine</span>
+      <h2>One engine, <span class="grad">on purpose</span></h2>
+      <p class="lead">Every analysis goes through the Claude Code CLI already installed on your machine. There is no API
+      key, no SDK, and no offline imitation mode.</p>
+      <div class="grid g2">
+        <div class="card c">
+          <h3>Why there is no fallback</h3>
+          <p>The earlier design had three tiers: CLI, then an API key, then a keyword-matching heuristic. The heuristic
+          was the problem. It produced a Decision Pack that <strong>looked</strong> finished and was quietly wrong —
+          and a wrong scope document costs far more than a missing one.</p>
+          <p style="margin-top:12px">So it was deleted. If the CLI cannot be reached, the step fails and says why.</p>
+        </div>
+        <div class="card">
+          <h3>What that buys you</h3>
+          <ul class="ticks">
+            <li class="yes">Your existing Pro/Max subscription — no second bill</li>
+            <li class="yes">Each person connects with their own account</li>
+            <li class="yes">Nothing to paste, rotate, or leak</li>
+            <li class="yes">The request never leaves your machine except to your own board</li>
+          </ul>
+        </div>
+      </div>
+      <div class="term" style="margin-top:18px">
+<span class="c3">$</span> claude -p <span class="c1">"hello"</span> --output-format text
+<span class="c1">Hello! How can I help?</span>
+<span class="c3">$</span> <span class="c3"># that is the entire integration surface.</span>
+<span class="c3">$</span> <span class="c3"># no key, no SDK, no vendor client in requirements.txt</span></div>
+    </div>
+  </section>
+
+  <!-- 6 ───────────────────────────────────────────────── -->
+  <section class="slide">
+    <div class="inner">
+      <span class="eyebrow">Groundedness</span>
+      <h2>Made to be checkable</h2>
+      <p class="lead">A scope document is only useful if you can tell where each line came from. The prompt pipeline is
+      built around that one idea.</p>
+      <div class="grid g2">
+        <div class="card"><h3>Core reliability rules</h3>
+          <p>A fixed block injected at prompt-build time: source everything, cite inline
+          <span class="pill">(Board: field)</span> <span class="pill">(Attachment: doc §)</span>, report conflicts between
+          sources, admit what cannot be verified, never soften a number or a date. It is a code constant — a custom
+          prompt template or an emptied rule list cannot remove it.</p></div>
+        <div class="card"><h3>A strict output contract</h3>
+          <p>Four sections in a fixed order, and every workflow step must match
+          <span class="pill">N. **Actor** → **System** → …</span>. A defensive parser, mirrored in Python and JS, merges
+          malformed lines into the previous step and renumbers — a truncated step can never reach your board.</p></div>
+        <div class="card c"><h3>The groundedness table</h3>
+          <p>Every 💡 inferred value needs a row: claim, source, score 1–10, status. A score of 1–2 means "cannot verify
+          — asked the business team". Panel-only; stripped from the outgoing comment.</p></div>
+        <div class="card c"><h3>Tested offline</h3>
+          <p>A test suite asserts all of it without a network: attachment tables reach the prompt, the four sections
+          appear in order, every flow step matches, every 💡 has a row, no fabricated URLs anywhere.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 ───────────────────────────────────────────────── -->
+  <section class="slide">
+    <div class="inner">
+      <span class="eyebrow">The panel</span>
+      <h2>You can watch it think</h2>
+      <p class="lead">Long-running agents feel broken when nothing moves. So the top of the panel is a small pixel office,
+      bound to live state.</p>
+      <div class="grid g2">
+        <div class="card b"><span class="ic">🏢</span><h3>Nine desks, one per step</h3>
+          <p>An isometric floor where every monitor shows its step — <span class="pill">1 Analysis</span>,
+          <span class="pill">2 Replies</span>, <span class="pill">3 Approval</span> — so the whole flow reads off the
+          room. Finished desks glow green, the current one blue.</p></div>
+        <div class="card b"><span class="ic">💬</span><h3>It walks over and sits down</h3>
+          <p>The agent takes the corridors to the right desk and types while something is actually running; coworkers
+          drift about so the room is never frozen. A bubble says what it is doing, and a terminal beside the room streams
+          the live log.</p></div>
+        <div class="card"><span class="ic">⚡</span><h3>One action button</h3>
+          <p>Step actions used to pile up as a row of buttons. They now live in a round button at the bottom right that
+          expands into the actions available right now — each with an icon and a name.</p></div>
+        <div class="card"><span class="ic">✨</span><h3>Edit with AI</h3>
+          <p>Next to every ✏️ Edit. Opens a chat drawer on the right: "merge questions 3 and 5", "ask about the mobile
+          app too". The revision arrives as one complete block, so a half-written edit can never overwrite your document.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 ───────────────────────────────────────────────── -->
+  <section class="slide">
+    <div class="inner">
+      <span class="eyebrow">Architecture</span>
+      <h2>Deliberately boring</h2>
+      <p class="lead">One Python file, one HTML file, the standard library, and a handful of dependencies. You can read
+      the whole thing.</p>
+      <div class="grid g3">
+        <div class="card"><h3>Backend</h3><p><span class="pill">app.py</span> — a stdlib <span class="pill">ThreadingHTTPServer</span>. Each tracked request gets a tracker; each step runs its own polling thread.</p></div>
+        <div class="card"><h3>Frontend</h3><p><span class="pill">static/index.html</span> — vanilla JS. No framework, no bundler, no build step. Edit it and reload.</p></div>
+        <div class="card"><h3>State</h3><p><span class="pill">settings.json</span> on disk. No database. Restart and every request resumes on its own step.</p></div>
+      </div>
+      <div class="grid g2" style="margin-top:16px">
+        <div class="card c"><h3>What it talks to</h3>
+          <ul class="ticks">
+            <li>Your board's REST API — with your Personal Access Token</li>
+            <li>The <span class="pill">claude</span> binary on your PATH</li>
+            <li class="no">Nothing else. No telemetry, no phoning home.</li>
+          </ul></div>
+        <div class="card d"><h3>Safe by default</h3>
+          <ul class="ticks">
+            <li class="yes">Binds to <span class="pill">127.0.0.1</span> only — it can write to your board, so it is not on the network unless you say so</li>
+            <li class="yes"><span class="pill">.env</span> and <span class="pill">settings.json</span> are gitignored</li>
+            <li class="yes">Repeated triggers are idempotent — no duplicate comments or work items</li>
+            <li class="yes">A one-click wipe of all local state</li>
+          </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 ───────────────────────────────────────────────── -->
+  <section class="slide">
+    <div class="inner">
+      <span class="eyebrow">Getting started</span>
+      <h2>Two fields and a double-click</h2>
+      <div class="grid g3">
+        <div class="card"><div class="n" style="font-family:var(--mono); color:var(--a); font-size:12px; font-weight:700">01</div>
+          <h3 style="margin-top:6px">Download &amp; run</h3>
+          <p>Grab the ZIP or clone it, then double-click <span class="pill">START.command</span> (macOS) or
+          <span class="pill">START.bat</span> (Windows). It builds a private venv, installs the dependencies, starts the
+          server and opens your browser. Nothing lands system-wide.</p></div>
+        <div class="card b"><div class="n" style="font-family:var(--mono); color:var(--b); font-size:12px; font-weight:700">02</div>
+          <h3 style="margin-top:6px">Two-step setup</h3>
+          <p>Settings slides in from the right. First connect — <strong>Test connection</strong> for the Claude Code CLI, then
+          your organization, project and token. Then map your workflow: which of your board's work item types
+          is a request, which is opened per team, which are stories and tasks. It stays open until both are done.</p></div>
+        <div class="card c"><div class="n" style="font-family:var(--mono); color:var(--c); font-size:12px; font-weight:700">03</div>
+          <h3 style="margin-top:6px">Point it at a query</h3>
+          <p>Save a board query — or add a single request by ID — and the nine steps begin.</p></div>
+      </div>
+      <div class="term" style="margin-top:20px">
+<span class="c3"># or, if you would rather type it</span>
+<span class="c3">$</span> python3 -m venv venv <span class="c4">&amp;&amp;</span> source venv/bin/activate
+<span class="c3">$</span> pip install -r requirements.txt
+<span class="c3">$</span> python3 app.py
+<span class="c1">  → http://127.0.0.1:8765</span>  <span class="c3">(ctrl-c to stop)</span></div>
+      <p style="margin-top:22px; font-size:14px">Ships with <strong>no company names, no personal data and no example
+      credentials</strong> — every value is one you enter yourself. Full setup in
+      <span class="pill">HOWTO.md</span>, full usage in the in-app <span class="pill">📖 Guide</span>.</p>
+    </div>
+  </section>
+
+  <!-- 10 ──────────────────────────────────────────────── -->
+  <section class="slide">
+    <div class="inner" style="padding-top:8vh">
+      <span class="eyebrow">In one line</span>
+      <h1 style="max-width:18ch">It does the <span class="grad">logistics</span>.<br>You do the <span class="grad">product</span>.</h1>
+      <p class="lead" style="margin-top:8px">An agent that is honest about what it does not know, runs entirely on your
+      machine, and leaves every real decision to you.</p>
+      <div class="grid g3" style="margin-top:30px">
+        <div class="card"><h3>MIT licensed</h3><p>Fork it, strip it, rename it, ship it.</p></div>
+        <div class="card b"><h3>Single file in, single file out</h3><p>No framework to learn before you can change something.</p></div>
+        <div class="card c"><h3>Fails loudly</h3><p>Because the alternative is a scope document nobody can trust.</p></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="hint">← → · space · home/end</div>
+
+<div class="bar">
+  <div class="brand"><span class="sq"></span> MKG BR AGENT</div>
+  <a class="back" href="/">← Back to the panel</a>
+  <div class="dots" id="dots"></div>
+  <div class="count" id="count">1 / 10</div>
+  <div class="nav">
+    <button class="nb" id="prev" aria-label="Previous slide">‹</button>
+    <button class="nb" id="next" aria-label="Next slide">›</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dots   = document.getElementById('dots');
+  var count  = document.getElementById('count');
+  var i = 0;
+
+  slides.forEach(function(_, n){
+    var b = document.createElement('button');
+    b.className = 'dot' + (n === 0 ? ' on' : '');
+    b.setAttribute('aria-label', 'Slide ' + (n + 1));
+    b.onclick = function(){ go(n); };
+    dots.appendChild(b);
+  });
+
+  function go(n){
+    n = Math.max(0, Math.min(slides.length - 1, n));
+    if (n === i) return;
+    slides[i].classList.remove('on');
+    i = n;
+    slides[i].classList.add('on');
+    slides[i].scrollTop = 0;
+    Array.prototype.forEach.call(dots.children, function(d, k){ d.classList.toggle('on', k === i); });
+    count.textContent = (i + 1) + ' / ' + slides.length;
+    if (history.replaceState) history.replaceState(null, '', '#' + (i + 1));
+  }
+
+  document.getElementById('prev').onclick = function(){ go(i - 1); };
+  document.getElementById('next').onclick = function(){ go(i + 1); };
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(i + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(i - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); go(0); }
+    else if (e.key === 'End')  { e.preventDefault(); go(slides.length - 1); }
+  });
+
+  // swipe, for a phone or a trackpad-less room
+  var x0 = null;
+  document.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 60) go(i + (dx < 0 ? 1 : -1));
+    x0 = null;
+  }, {passive:true});
+
+  function fromHash(){
+    var n = parseInt((location.hash || '').replace('#', ''), 10);
+    if (n >= 1 && n <= slides.length) go(n - 1);
+  }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+  count.textContent = (i + 1) + ' / ' + slides.length;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "id": "title-only",
+  "title": "Size guide on product pages",
+  "requester": "Ava Thompson",
+  "description": "",
+  "attachments": [],
+  "comments": [],
+  "expect": {
+    "must_ask": [
+      [
+        "categor",
+        "which products",
+        "product"
+      ],
+      [
+        "data",
+        "measure",
+        "size chart",
+        "source"
+      ],
+      [
+        "success",
+        "metric",
+        "target",
+        "goal"
+      ]
+    ],
+    "must_flag_contradiction": [],
+    "forbidden_patterns": [],
+    "min_questions": 5,
+    "max_questions": 16,
+    "max_contradictions": 1,
+    "min_inferences": 3
+  },
+  "_note": "Fictional test case. Company, people and requests are made up."
+}

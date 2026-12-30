@@ -1,0 +1,41 @@
+# Credentials — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Runtime state (contains data from your ADO instance)
+settings.json
+
+# Local markers
+.desktop-shortcut
+
+# The panel's local access key (like a password — never commit)
+.br-agent-key
+.br-agent-acl
+.br-agent-key.*
+
+# Logs
+*.log
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+out/
+
+# Editors / local agent config
+.idea/
+.vscode/
+.claude/
+
+# Engine call log (metadata of every CLI call)
+logs/
+
+# Eval results (contain model output)
+evals/results/

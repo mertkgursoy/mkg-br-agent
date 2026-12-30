@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>MKG BR Agent — User Guide</title>
+<!-- Dark is the only theme; data-theme is fixed on <html> above. -->
+<style>
+:root{
+  --bg:#e8ecf4; --panel:rgba(255,255,255,.72); --panel-2:rgba(112,128,168,.10);
+  --border:rgba(16,24,48,.09); --border-2:rgba(16,24,48,.16);
+  --accent:#ff3b5c; --green:#12a06a; --green-bg:rgba(18,160,106,.12); --yellow:#c98a00; --yellow-bg:rgba(201,138,0,.13);
+  --blue:#0a6cff; --blue-bg:rgba(10,108,255,.11); --purple:#7b5cff; --purple-bg:rgba(123,92,255,.12); --orange:#f2760c; --orange-bg:rgba(242,118,12,.13);
+  --text:#0f1729; --text-2:#46536b; --muted:#8b97ad;
+  --glass-bg:linear-gradient(160deg,rgba(255,255,255,.70) 0%,rgba(255,255,255,.46) 100%);
+  --glass-brd:rgba(255,255,255,.65); --glass-blur:saturate(180%) blur(24px);
+  --hl:inset 0 1px 0 rgba(255,255,255,.92),inset 0 -1px 0 rgba(16,24,48,.04);
+  --shadow-sm:0 1px 2px rgba(16,24,48,.06),0 2px 8px rgba(16,24,48,.04);
+  --shadow-md:0 2px 6px rgba(16,24,48,.06),0 10px 30px rgba(16,24,48,.09);
+  --mono:ui-monospace,"SF Mono",Menlo,monospace; --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;font-size:15px;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter-spacing:-.005em;position:relative;}
+body::before{content:"";position:fixed;inset:-25%;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(40vw 40vw at 10% 4%,rgba(10,108,255,.55),transparent 62%),
+    radial-gradient(38vw 38vw at 92% 0%,rgba(123,92,255,.50),transparent 62%),
+    radial-gradient(46vw 46vw at 82% 90%,rgba(16,196,186,.45),transparent 62%),
+    radial-gradient(38vw 38vw at 16% 96%,rgba(255,105,150,.34),transparent 62%);
+  filter:blur(28px);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(165deg,rgba(255,255,255,.10),rgba(255,255,255,.26));}
+a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:248px 1fr;gap:34px;}
+header.top{background:linear-gradient(110deg,#0a3fa8,#4a2fd6 55%,#7b5cff);color:#fff;padding:32px 0 28px;
+  box-shadow:0 10px 40px -14px rgba(74,47,214,.55);position:relative;overflow:hidden;}
+header.top::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(60% 120% at 85% -10%,rgba(255,255,255,.28),transparent 60%);}
+header.top .wrap{display:block;position:relative;z-index:1;}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:20px;letter-spacing:.2px;}
+.brand .sq{width:20px;height:22px;border-radius:6px;background:linear-gradient(150deg,#ff5b78,var(--accent));
+  box-shadow:0 2px 8px rgba(255,59,92,.45),inset 0 1px 0 rgba(255,255,255,.5);}
+header.top .sub{color:#dbe3ff;font-size:13.5px;margin-top:6px;}
+header.top .tag{display:inline-block;margin-top:12px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.30);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:5px 13px;border-radius:999px;font-size:12px;}
+nav.toc{position:sticky;top:18px;align-self:start;font-size:13.5px;max-height:calc(100vh - 36px);overflow:auto;}
+nav.toc .t{font-weight:700;color:var(--muted);text-transform:uppercase;font-size:11px;letter-spacing:.6px;margin:16px 0 6px;}
+nav.toc a{display:block;padding:5px 10px;border-radius:7px;color:var(--text-2);margin:1px 0;}
+nav.toc a:hover{background:var(--blue-bg);color:var(--blue);text-decoration:none;}
+main{padding:30px 0 80px;min-width:0;}
+h1{font-size:27px;margin:0 0 6px;} h2{font-size:21px;margin:38px 0 12px;padding-bottom:8px;border-bottom:2px solid var(--border);scroll-margin-top:18px;}
+h3{font-size:16.5px;margin:22px 0 8px;}
+p{margin:9px 0;} ul,ol{margin:9px 0;padding-left:22px;} li{margin:5px 0;}
+code{background:rgba(16,24,48,.06);padding:1px 6px;border-radius:5px;font-family:var(--mono);font-size:12.5px;}
+.lead{font-size:16px;color:var(--text-2);}
+.card{background:var(--glass-bg);border:1px solid var(--glass-brd);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  border-radius:18px;padding:18px 20px;margin:14px 0;box-shadow:var(--hl),var(--shadow-md);}
+.callout{border-left:4px solid var(--blue);background:var(--blue-bg);padding:12px 16px;border-radius:0 12px 12px 0;margin:14px 0;font-size:14px;}
+.callout.warn{border-color:var(--yellow);background:var(--yellow-bg);} .callout.ok{border-color:var(--green);background:var(--green-bg);}
+.mock{border:1px solid var(--glass-brd);border-radius:16px;overflow:hidden;margin:14px 0;background:var(--glass-bg);
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);font-size:12px;box-shadow:var(--hl),var(--shadow-md);}
+.mock-top{background:linear-gradient(180deg,rgba(18,24,42,.92),rgba(12,17,32,.94));color:#e7ecf6;padding:9px 13px;font-weight:600;font-size:12px;
+  border-bottom:1px solid rgba(255,255,255,.08);}
+.mock-cols{display:flex;gap:10px;padding:11px;}
+.mock-col{background:rgba(255,255,255,.55);border:1px solid var(--border);border-radius:10px;padding:10px;min-height:104px;}
+.mock-col b{display:block;margin-bottom:4px;font-size:12.5px;}
+.mock-col span{color:var(--muted);font-size:11.5px;line-height:1.45;display:block;}
+.mock-drawer{background:linear-gradient(180deg,rgba(18,24,42,.90),rgba(12,17,32,.93));color:rgba(231,236,246,.82);
+  padding:7px 13px;font-size:11px;font-family:var(--mono);border-top:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:8px;}
+.mock-drawer .dot{width:7px;height:7px;border-radius:50%;background:#4f9bff;flex:0 0 auto;}
+.diagram{background:var(--glass-bg);border:1px solid var(--glass-brd);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  border-radius:16px;padding:14px;margin:14px 0;overflow-x:auto;box-shadow:var(--hl),var(--shadow-md);}
+.diagram svg{display:block;margin:0 auto;min-width:640px;}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px;}
+th,td{border:1px solid var(--border);padding:8px 11px;text-align:left;vertical-align:top;}
+th{background:var(--panel-2);font-weight:700;}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:14px 0;}
+.fstep{flex:1 1 90px;min-width:90px;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:9px 8px;text-align:center;}
+.fstep .n{width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:11px;display:flex;align-items:center;justify-content:center;margin:0 auto 5px;}
+.fstep .l{font-size:11.5px;font-weight:600;line-height:1.3;}
+.fstep .ic{font-size:16px;}
+.farrow{align-self:center;color:var(--muted);font-weight:700;}
+.step-head{display:flex;align-items:center;gap:12px;margin:34px 0 4px;scroll-margin-top:18px;}
+.step-head .bubble{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;
+  font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
+.step-head h2{border:none;margin:0;padding:0;}
+.role{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;margin-right:6px;}
+.role.agent{background:var(--purple-bg);color:var(--purple);} .role.pm{background:var(--blue-bg);color:var(--blue);}
+.role.biz{background:var(--green-bg);color:var(--green);}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:4px 12px;font-size:14px;margin:8px 0;}
+.kv .k{color:var(--muted);font-weight:600;}
+.pill{display:inline-block;background:var(--panel-2);border:1px solid var(--border);border-radius:999px;padding:2px 10px;font-size:12px;margin:2px 3px 2px 0;}
+footer{border-top:1px solid var(--border);margin-top:50px;padding-top:18px;color:var(--muted);font-size:13px;}
+.backlink{display:inline-block;margin-bottom:8px;font-size:13px;}
+@media(max-width:880px){.wrap{grid-template-columns:1fr;}nav.toc{position:static;max-height:none;}}
+
+/* ── Dark theme (matches the panel; default) ── */
+:root[data-theme="dark"]{
+  --bg:#0a0e17; --panel:rgba(30,37,56,.55); --panel-2:rgba(255,255,255,.055);
+  --border:rgba(255,255,255,.10); --border-2:rgba(255,255,255,.17);
+  --green:#22c98e; --green-bg:rgba(34,201,142,.16); --yellow:#e0ad3a; --yellow-bg:rgba(224,173,58,.16);
+  --blue:#4f97ff; --blue-bg:rgba(79,151,255,.17); --purple:#9a86ff; --purple-bg:rgba(154,134,255,.19); --orange:#ff9142; --orange-bg:rgba(255,145,66,.17);
+  --text:#e8eefb; --text-2:#a7b3cc; --muted:#6e7a94;
+  --glass-bg:linear-gradient(160deg,rgba(44,52,74,.62) 0%,rgba(28,34,52,.46) 100%);
+  --glass-brd:rgba(255,255,255,.12);
+  --hl:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -1px 0 rgba(0,0,0,.25);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4),0 2px 8px rgba(0,0,0,.28);
+  --shadow-md:0 2px 6px rgba(0,0,0,.42),0 12px 32px rgba(0,0,0,.42);
+}
+:root[data-theme="dark"] body::after{background:linear-gradient(165deg,rgba(6,9,16,.52),rgba(6,9,16,.72));}
+:root[data-theme="dark"] th{background:rgba(255,255,255,.05);}
+:root[data-theme="dark"] .pill{background:rgba(255,255,255,.06);}
+:root[data-theme="dark"] code{background:rgba(255,255,255,.09);color:var(--text);}
+:root[data-theme="dark"] .mock-col{background:rgba(255,255,255,.05);}
+:root[data-theme="dark"] nav.toc a:hover{background:rgba(255,255,255,.07);color:var(--blue);}
+:root[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="sq"></span> MKG BR AGENT</div>
+    <div class="sub">Request Automation Assistant · User Guide</div>
+    <div class="tag">📖 Technical Documentation &amp; User Guide · v8.0 · CLI-only engine</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc">
+    <a class="backlink" href="/">← Back to the panel</a>
+    <a class="backlink" href="/deck">🎞 The 10-slide version</a>
+    <div class="t">General</div>
+    <a href="#what">What is this tool?</a>
+    <a href="#setup">Setup &amp; First Run</a>
+    <a href="#ai-connect">Connect the engine (Claude Code CLI)</a>
+    <a href="#glance">The flow at a glance</a>
+    <a href="#panel">The panel, part by part</a>
+    <a href="#arch">How it works</a>
+    <div class="t">Step-by-Step Flow</div>
+    <a href="#s1">1 · Analysis &amp; questions</a>
+    <a href="#s2">2 · Awaiting replies</a>
+    <a href="#s3">3 · Review answers</a>
+    <a href="#s4">4 · Scope</a>
+    <a href="#s5">5 · Business sign-off</a>
+    <a href="#s6">6 · Work items</a>
+    <a href="#s7">7 · Stories &amp; tasks</a>
+    <a href="#s8">8 · Production check</a>
+    <a href="#s9">9 · Close</a>
+    <div class="t">Administration</div>
+    <a href="#settings">Settings &amp; Configuration</a>
+    <a href="#analysis-v2">Analysis Engine — Prompt v2</a>
+    <a href="#mechanisms">Key Mechanisms</a>
+    <a href="#power">Starting &amp; stopping</a>
+    <a href="#privacy">Privacy &amp; security</a>
+    <a href="#faq">Tips &amp; FAQ</a>
+  </nav>
+
+  <main>
+    <h1>BR Agent — User Guide</h1>
+    <p class="lead">This tool runs a <b>request</b> on your work-tracking board semi-automatically, from the moment it
+    arrives to its closure: it asks the business team the clarifying questions, drafts the scope (Decision Pack), collects
+    the approval, creates work items for the development teams (Improvements, or an Epic + Features), tracks the User
+    Stories/Tasks and closes the process with a summary. Below: the full flow, what happens at each step, and how to use the panel.</p>
+
+    <h2 id="what">What is this tool?</h2>
+    <div class="card">
+      <p><b>The problem:</b> when a request is opened, clarifying the requirements, writing the scope, getting business
+      approval, opening work for the right teams and following it all up is <b>manual, scattered and time-consuming</b>.
+      Information gets lost in comments, reminders are sent by hand, and it becomes unclear which step you are on.</p>
+      <p><b>The solution:</b> BR Agent splits this lifecycle into <b>9 clear steps</b>. At every step it talks to your
+      board (reads/writes comments, creates work items, checks states), asks the Product Manager (PM) for a one-click
+      confirmation where needed, and shows the process transparently in the panel.</p>
+      <div class="kv">
+        <div class="k">Runs on</div><div>A local panel (<code>127.0.0.1:8765</code>) + your board's REST API</div>
+        <div class="k">Who uses it</div><div>Product Manager / PMO (the driver) · business &amp; development teams (participate through the board, as usual)</div>
+        <div class="k">Multi-Request</div><div>Multiple Requests at once; each progresses independently on its own step</div>
+        <div class="k">Anonymity</div><div>No person or company is predefined in the code. The Organization, Project, PAT,
+          e-mail domain and team owners are all values <b>you</b> enter; people come from your own board at
+          runtime. <code>.env</code> and <code>settings.json</code> never reach git.</div>
+      </div>
+    </div>
+    <div class="mock">
+      <div class="mock-top">◆ MKG BR AGENT &nbsp;·&nbsp; ⏱ Hours pill &nbsp;·&nbsp; Setup · Guide · Deck &nbsp;·&nbsp; ⏻ Power (Restart · Shut down) &nbsp;·&nbsp; ⚙ Settings</div>
+      <div class="mock-cols">
+        <div class="mock-col" style="flex:0 0 30%"><b>Requests</b> (bottom right)<span>board query · refresh · + Analyze · search (<code>/</code>)<br>per request: a step ring (e.g. 4/9) + whose turn it is<br>filters: All · Your turn · Waiting · Done</span></div>
+        <div class="mock-col" style="flex:1"><b>📊 Flow bar (9 steps) + the active step panel</b><span>completed ✓ green · active blue · clicked steps read-only<br>the active step's actions: approval buttons, Decision Pack editor, team selection, reminder settings</span></div>
+      </div>
+      <div class="mock-drawer"><span class="dot"></span> Activity log &amp; status — a collapsible drawer pinned to the bottom (step transitions · sent questions · incoming replies · reminders · errors/alerts)</div>
+    </div>
+
+    <h2 id="setup">Setup &amp; First Run</h2>
+    <p class="lead">The tool is a single-file Python server + a single-file web panel; no database, no service install,
+    no build step. Unzip and double-click — every connection detail is entered in <b>Settings</b>, which slides in from the right by
+    itself the first time. You never edit code or a config file.</p>
+    <div class="kv">
+      <div class="k">Requirement</div><div><b>Python 3.9+</b> (<code>python3 --version</code>) and the <b>Claude Code CLI</b> — the analysis engine. There is <b>no API key</b>: the agent uses the Claude account you are already signed in to.</div>
+      <div class="k">1 · Download</div><div>On the project page: <b>Code → Download ZIP</b> (or <code>git clone</code>). Unzip it into a folder of your own,
+        e.g. <code>~/br-agent</code>. <i>On macOS avoid Desktop/Downloads for the app folder itself — Terminal may not be allowed to read there.</i></div>
+      <div class="k">2 · Start</div><div><b>Double-click</b> <b>macOS / Linux</b> → <code>START.command</code> &nbsp;·&nbsp; <b>Windows</b> → <code>START.bat</code><br><i>The launcher builds a private <code>venv</code>, installs the dependencies, starts the server and opens the browser. Nothing is installed system-wide.</i></div>
+      <div class="k">&nbsp;&nbsp;↳ "could not verify"</div><div>The launcher is a script downloaded from the internet and is not signed by a paid developer
+        account, so the first double-click shows a warning. That is expected. <br><b>macOS</b> — "Apple could not verify START.command…": press <b>Done</b>, open
+        <b> Settings → Privacy &amp; Security</b>, scroll down, press <b>Open Anyway</b> next to START.command, confirm with your password, then <b>Open</b>.
+        Once only.<br><b>Windows</b> — "Windows protected your PC": <b>More info → Run anyway</b>. Once only.<br>
+        <i>Read the script first if you like: it only creates <code>venv</code>, installs <code>requirements.txt</code> and runs <code>app.py</code>.</i></div>
+      <div class="k">&nbsp;&nbsp;↳ desktop shortcut</div><div>The first start puts a <b>BR Agent</b> shortcut on your desktop. From then on, double-click it:
+        it starts the agent, or — if it is already running — just opens the panel. Delete it and it stays deleted;
+        <code>START.command</code> / <code>START.bat</code> always work too. <i>If you move the app folder, run START once from the new place
+        (and delete the old shortcut).</i></div>
+      <div class="k">&nbsp;&nbsp;↳ terminal</div><div>Prefer typing it yourself? <code>python3 -m venv venv</code> → <code>source venv/bin/activate</code> (Windows: <code>venv\Scripts\activate</code>) → <code>pip install -r requirements.txt</code> → <code>python3 app.py</code> (a port can be passed: <code>python3 app.py 9000</code>).<br><i>The venv avoids the "externally-managed-environment" error on recent macOS/Linux.</i></div>
+      <div class="k">3 · Panel</div><div><code>http://127.0.0.1:8765</code> opens by itself, with its access key. (<code>OPEN_BROWSER=0</code> in <code>.env</code> stops it trying.)</div>
+      <div class="k">4 · First-run setup</div><div><b>Settings</b> slides in from the right with two steps and stays open until both are done — trying to close it early says why. Nothing else opens by itself, not even the query editor.<br><b>Step 1 · Connect</b> — <b>A · Claude Code CLI</b> → <i>Test connection</i>, and pick the model every analysis will use.; <b>B · Your board</b> → Organization, Project, Personal Access Token → <i>Save &amp; verify</i>.<br><b>Step 2 · Your workflow</b> → the work item types and states are read from your board; pick which one is a request (step 1), which is opened per team (step 6), which are stories and tasks (step 7), and which states mean <i>in production</i> and <i>done</i> (steps 8–9) → <i>Save workflow</i>.</div>
+      <div class="k">5 · Start</div><div>Press <b>+ Analyze</b> — one request by its ID, or a <b>board query</b> (WIQL) for many — and the 9-step flow begins.</div>
+    </div>
+    <div class="callout">Everything you enter is written only to <code>.env</code> on this machine (remembered across
+    restarts, never reaches the repo — it is in <code>.gitignore</code>). Step-by-step details: <code>HOWTO.md</code> in the package.</div>
+
+    <h2 id="ai-connect">Connect the engine — the Claude Code CLI</h2>
+    <p><b>One engine, on purpose.</b> Every analysis runs through the <b>Claude Code CLI already installed on your
+    machine</b>. There is no API key, no SDK and no offline imitation mode: if the CLI is unreachable the step fails
+    loudly and says why, rather than handing you a Decision Pack filled in by keyword matching. A wrong scope document
+    costs more than a missing one.</p>
+    <p>You connect it once, in <b>⚙ Settings → Connection → A · Claude Code CLI</b>. The same card picks the <b>model</b> used by
+    every analysis (Opus 5.5 · Fable 5.1 · Sonnet 5.5 · Haiku 5.5, or <i>Default</i> — whatever your CLI is configured
+    with).</p>
+
+    <div class="card">
+      <p style="margin-top:0;"><b>One-time install &amp; sign-in.</b> It uses your existing Claude <b>Pro / Max</b>
+      subscription — no second billing, and every team member connects with their own account.</p>
+      <ol>
+        <li><b>Node.js 18+</b> (ships with npm). Check with <code>node -v</code>; otherwise <a href="https://nodejs.org" target="_blank">nodejs.org</a>, or <code>brew install node</code> on macOS.</li>
+        <li><b>Install the CLI:</b> <code>npm install -g @anthropic-ai/claude-code</code></li>
+        <li><b>Verify:</b> <code>claude --version</code> prints a version. If the command is "not found", open a <i>new</i> terminal — the npm global <code>bin</code> directory has to be on your PATH.</li>
+        <li><b>Sign in — in a real Terminal window</b> (not inside an editor's embedded terminal): run <code>claude</code>.
+          <ul>
+            <li>First launch asks for a <b>theme</b> → pick one with ↑↓ and press <b>Enter</b>.</li>
+            <li>Then a <b>login method</b> → <i>Claude account with subscription</i> → Enter.</li>
+            <li>Your browser opens → press <b>Authorize</b> → the terminal prints <code>Logged in as you@example.com</code>.</li>
+          </ul>
+        </li>
+        <li><b>Test headlessly:</b> <code>claude -p "hello" --output-format text</code> should answer. That is exactly the call the agent makes.</li>
+        <li>Back in the panel → <b>⚙ Settings → Connection</b> → <i>Test connection</i>. Green means ready.</li>
+      </ol>
+      <p style="margin-bottom:0;"><b>⚠️ Claude Desktop (the chat app) is not enough</b> — the agent needs the
+      command-line tool, the Claude Code CLI.</p>
+    </div>
+
+    <h3>If Settings → Connection still says "CLI not reachable"</h3>
+    <div class="kv">
+      <div class="k">EPERM / internal error</div><div>You ran <code>claude</code> inside an embedded terminal with no TTY. The interactive login needs a real Terminal window; afterwards the headless <code>claude -p …</code> call the agent uses works fine anywhere.</div>
+      <div class="k">Installed, still not found</div><div>Node version managers (nvm / fnm / asdf / n) install into a versioned directory that a double-clicked launcher does not inherit. The agent already searches those locations and <code>npm config get prefix</code>; if yours is unusual, set <code>CLAUDE_CLI_PATH=/full/path/to/claude</code> in <code>.env</code>.</div>
+      <div class="k">Green, then fails later</div><div>The session expired. Run <code>claude</code> → <code>/login</code> again.</div>
+      <div class="k">"Model … is invalid"</div><div>Set the model back to <b>Default</b> in Setup.</div>
+    </div>
+
+    <h2 id="glance">The flow at a glance</h2>
+    <div class="flow">
+      <div class="fstep"><div class="n">1</div><div class="ic">🧠</div><div class="l">Analysis &amp; questions</div></div><div class="farrow">→</div>
+      <div class="fstep"><div class="n">2</div><div class="ic">⏳</div><div class="l">Awaiting replies</div></div><div class="farrow">→</div>
+      <div class="fstep"><div class="n">3</div><div class="ic">👀</div><div class="l">Review answers</div></div><div class="farrow">→</div>
+      <div class="fstep"><div class="n">4</div><div class="ic">📋</div><div class="l">Scope</div></div><div class="farrow">→</div>
+      <div class="fstep"><div class="n">5</div><div class="ic">👔</div><div class="l">Business sign-off</div></div><div class="farrow">→</div>
+      <div class="fstep"><div class="n">6</div><div class="ic">🔨</div><div class="l">Work items</div></div><div class="farrow">→</div>
+      <div class="fstep"><div class="n">7</div><div class="ic">📅</div><div class="l">Stories &amp; tasks</div></div><div class="farrow">→</div>
+      <div class="fstep"><div class="n">8</div><div class="ic">🧪</div><div class="l">Production check</div></div><div class="farrow">→</div>
+      <div class="fstep"><div class="n">9</div><div class="ic">🏁</div><div class="l">Close</div></div>
+    </div>
+    <div class="callout">The <b>flow bar</b> at the top-center of the panel always shows which step the request is on.
+    Completed steps are green ✓, the current step has a blue frame. Click any step to inspect what was/will be done there
+    <b>read-only</b> (see <a href="#mechanisms">Key Mechanisms</a>).</div>
+
+    <h2 id="panel">The panel, part by part</h2>
+    <p class="lead">Four things make up the working surface: the office scene at the top, the step stage in the middle,
+    the action button at the bottom right, and the AI drawer that slides in from the right.</p>
+
+    <h3>🏢 The office — watching the agent work</h3>
+    <p>The spotlight area at the top of the stage is a small isometric pixel office. It is not decoration: it is bound to
+    the live state of the request you have selected.</p>
+    <div class="kv">
+      <div class="k">The floor</div><div>A 7×7 isometric grid. The nine workstations sit on alternating tiles, one per
+        step, and everything between them is corridor — which is what the people walk along.</div>
+      <div class="k">The desks</div><div>Every monitor shows its step — <code>1 Analysis</code>, <code>2 Replies</code>,
+        <code>3 Approval</code> … — so the whole flow reads off the floor. Finished steps glow green, the current one
+        blue.</div>
+      <div class="k">The agent</div><div>Walks the corridors to the desk of the step the request is on, and <b>sits down and
+        types</b> while the agent is actually running something. When it has nothing to run it stands up and paces near
+        its own desk.</div>
+      <div class="k">The crew</div><div>Three coworkers walk the corridors on their own, each owning a slice of the
+        flow: <b>Kai</b> runs the reminders (steps 2, 5, 7), <b>Ada</b> writes the scope (steps 3–5) and <b>Rio</b> watches
+        the release (steps 6–9).</div>
+      <div class="k">The speech bubble</div><div>Says what it is doing in plain words — "reading the request…",
+        "posting the questions…", "waiting for replies". It drops to the floor when the agent sits, so it never covers
+        the step on the screen.</div>
+      <div class="k">The terminal</div><div>Beside the room, a terminal pane streams the live log lines of the running
+        operation — the same lines the global log drawer records.</div>
+    </div>
+    <h3>Click anything in the room</h3>
+    <div class="kv">
+      <div class="k">A desk</div><div>A card says what happens at that step, who acts (the agent, you, the business
+        team) and what is left for you — with a button that opens the step below.</div>
+      <div class="k">A person</div><div>The agent's card says which step it is on and what it is doing this second.
+        A coworker's card lists the steps they own and their <b>live status on the selected request</b> — "chasing
+        answers · 2/5 sent", "scope drafted · 8 sections", "3 work items · 1 at Prod Check".</div>
+    </div>
+    <div class="callout">The scene never <i>drives</i> anything. It is a window onto what the step engine is already
+    doing, so a long analysis never looks like a frozen panel.</div>
+
+    <h3>🧭 Every step has the same shape</h3>
+    <div class="kv">
+      <div class="k">The hero</div><div>Step number, a one-line "what now", and the two or three numbers that matter —
+        12 questions · 1/3 with stories · 2 of 5 reminders sent.</div>
+      <div class="k">The main thing</div><div>As cards: questions grouped by the kind of gap they close (approval &amp;
+        risk, missing information, assumptions, open questions), answers matched to their questions, teams to pick,
+        work items with their stories.</div>
+      <div class="k">The rest</div><div>Folded into accordions — the scope sections, the questions you already sent,
+        follow-ups, the confidence appendix, the swimlane.</div>
+      <div class="k">Automations</div><div>One strip with an on/off switch and <b>⚙ Tune</b>. The numbers behind it
+        (delays, caps, state names) live in Settings → Automation, not on the step.</div>
+    </div>
+
+    <h3>📋 Requests, and + Analyze</h3>
+    <p>There is no side panel. Two buttons sit at the bottom right: <b>Requests</b> and <b>Actions</b>. Requests opens
+    a sheet with everything the agent is tracking, a search, the board query and <b>+ Analyze</b>. + Analyze opens one
+    window with two ways in: <b>one request</b> by its ID, or a <b>board query</b> (WIQL) that brings many in at once.
+    The Request ID field above the flow stays too, for the quickest start. A dot on Requests means another request is
+    waiting on you.</p>
+    <p>Each request is a card with a <b>step ring</b> (how far along it is, out of nine) and a chip that says whose
+    move it is: <b>Your turn</b> (amber — the agent is waiting on a decision from you), <b>Waiting</b> (blue — on the
+    business team or the developers), <b>Working</b> (violet — the agent is busy), <b>Done</b>. Once you track three
+    or more, filter chips appear above the list; <kbd>/</kbd> jumps to the search. "Re-analyze all" sits at the
+    bottom of the list rather than in a banner, because you almost never need it.</p>
+
+    <h3>✨ Just ask</h3>
+    <p>Between Requests and Actions at the bottom right — and in the Settings header — <b>Just ask</b> opens a chat
+    for every setting you would otherwise set by hand: timers and working hours, the workflow mapping, the comment
+    voice, what the analysis reads, the model, the rules, <b>the prompt template</b>, the Decision Pack template, teams,
+    the board query, and the reminder switches of the open request. Ask in your own words — “remind every two hours, at
+    most three times”, “write the comments as me, formally”, “make the prompt ask for a RACI table”.</p>
+    <div class="callout">The local CLI proposes a change; the server checks it against what may be set by hand (ranges,
+    types and states that exist on your board, known keys only) and shows each change as <b>before → after</b>.
+    Nothing changes until you press <b>Apply</b>. The connection — organization, project, token — is never on the
+    table.</div>
+
+    <h3>⚡ The action button</h3>
+    <p>Each step has its own actions, and they used to pile up as a row of buttons under the content. They now live in a
+    single round button pinned to the <b>bottom right</b>. Press it and it expands into the actions available
+    <i>right now</i>, each a proper CTA with an icon and a name — for example, at step 1:</p>
+    <div class="kv">
+      <div class="k">✏️ Edit</div><div>Open the plain text editor for the block you are looking at.</div>
+      <div class="k">✨ Edit with AI</div><div>Open the chat drawer on the right and revise it conversationally.</div>
+      <div class="k">✍️ Send the Questions</div><div>Post the questions comment to the business team.</div>
+      <div class="k">🔁 Re-analyze</div><div>Run the analysis again from scratch.</div>
+      <div class="k">⚙️ Analysis Settings</div><div>Jump straight to ⚙️ Settings → 🧠 Analysis.</div>
+    </div>
+    <p>The menu mirrors whatever the current step exposes, so it is always in step with the flow — and the content area
+    stays clean.</p>
+
+    <h3>✨ Edit with AI</h3>
+    <p>Next to every ✏️ Edit there is an ✨ Edit with AI. It opens a chat drawer on the right-hand side, already holding
+    the document you are editing. Ask for the change in your own words — "drop question 4, it is already answered in the
+    description", "split the workflow at the payment step", "make the tone less formal" — and the agent returns the full
+    revised document. You see a preview of what changed, then <b>Apply</b> writes it back.</p>
+    <div class="callout">The revision always arrives as one complete fenced block. A truncated or interrupted reply is
+    rejected rather than applied, so an AI edit can never leave you with half a document.</div>
+
+    <h3>⚙️ Settings</h3>
+    <p>Everything configurable sits in one tabbed window, instead of being scattered under the steps:</p>
+    <div class="kv">
+      <div class="k">Workflow</div><div>Which of your board's work item types plays which part of the flow, and which
+        states count as <i>in production</i> and <i>done</i> — the same editor as step 2 of the first-run setup. A type you stop ticking
+        under <i>What counts as a request</i> drops out of the list on the next refresh.</div>
+      <div class="k">General</div><div>Organization, project and token for the board, and 🧹 your data — forget the
+        connection or wipe every trace of local state.</div>
+      <div class="k">Comments</div><div>How the agent sounds on the board. <b>Who is speaking</b>: an AI assistant
+        (“🤖 BR Agent — Reminder”, the name is yours to change) or <b>you</b> — no robot, written and signed in your name,
+        optionally with a small “sent with an AI assistant” line. <b>Tone</b>: friendly or formal. An optional
+        <b>sign-off</b>. A live preview on the right is rendered by the same code that posts the real comments. Every
+        comment goes out under your token, so the board shows you as the author either way; a hidden marker in each
+        comment lets the agent keep recognising its own posts, whatever the voice. The steps that post comments show
+        “✍ Posted as …” — one click opens this tab.</div>
+      <div class="k">Automation</div><div>Every timer in one place: reminders to the business team (first delay,
+        frequency, cap), working hours, user-story chasing in days, and the production watch with the state names that
+        count as Prod Check.</div>
+      <div class="k">Analysis</div><div>Data sources, the PM rule set, agent system prompts, the 8-section Decision Pack
+        template, teams and their descriptions, the prompt template and its preview, engine status.</div>
+    </div>
+    <div class="callout">There is no theme switch: the panel, this guide and the deck are dark, always.</div>
+    <p>The save button at the bottom follows the tab you are on; General's cards save themselves.</p>
+
+    <h2 id="arch">How it works (architecture)</h2>
+    <div class="kv">
+      <div class="k">Board integration</div><div>Requests are pulled with a WIQL query; work items / comments / relations (US, Task)
+        are read and written. Every action (sending questions, the scope comment, reminders, creating
+        Improvements/Epics/Features, state updates) goes through the board's REST API.</div>
+      <div class="k">Step engine</div><div>Each Request is represented by a <i>tracker</i>; its <code>phase</code> field holds the
+        current step. Each step has its own background thread (polling): reply waiting, scope approval, US/Task and
+        prod-check monitoring cycle periodically.</div>
+      <div class="k">AI</div><div>Claude does the analysis, the scope compilation, the intent resolution behind the reply
+        reading, and the conversational <b>✨ Edit with AI</b> drawer. There is exactly one path: the <b>local Claude Code
+        CLI</b>. <b>If it is unreachable the step fails and says so</b> — nothing is guessed or filled in by keyword
+        matching (connect: <a href="#ai-connect">Connect the engine</a>).</div>
+      <div class="k">Persistence</div><div>Settings, the Decision Pack template, reminder preferences, the approved scope and
+        the team roster and the requests you track (with their analyses) are written to <code>settings.json</code>; after a restart
+        or a shut-down every request comes back on its step, without re-running any analysis.</div>
+      <div class="k">Idempotency</div><div>Repeated triggers (re-analysis, re-approval) <b>never create duplicate records/comments</b>;
+        the system reads the current state and does only what is missing.</div>
+    </div>
+
+    <h3>End-to-end interaction</h3>
+    <div class="diagram">
+    <svg viewBox="0 0 760 560" width="760" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,sans-serif">
+      <g font-size="13" font-weight="700" text-anchor="middle">
+        <rect x="30"  y="10" width="130" height="34" rx="9" fill="#e8efff" stroke="#2563eb"/><text x="95"  y="32" fill="#2563eb">PM · Panel</text>
+        <rect x="230" y="10" width="130" height="34" rx="9" fill="#f1e9ff" stroke="#7c3aed"/><text x="295" y="32" fill="#7c3aed">BR Agent</text>
+        <rect x="430" y="10" width="130" height="34" rx="9" fill="#eef2f7" stroke="#64748b"/><text x="495" y="32" fill="#334155">Your board</text>
+        <rect x="600" y="10" width="130" height="34" rx="9" fill="#e6f6ef" stroke="#2e9d6f"/><text x="665" y="32" fill="#2e9d6f">Business Team</text>
+      </g>
+      <g stroke="#cdd5e1" stroke-dasharray="4 4">
+        <line x1="95"  y1="44" x2="95"  y2="545"/><line x1="295" y1="44" x2="295" y2="545"/>
+        <line x1="495" y1="44" x2="495" y2="545"/><line x1="665" y1="44" x2="665" y2="545"/>
+      </g>
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+        </marker>
+      </defs>
+      <g font-size="11.5" fill="#334155">
+        <line x1="295" y1="80"  x2="495" y2="80"  stroke="#475569" marker-end="url(#ar)"/><text x="395" y="72" text-anchor="middle">read the request + attachments via WIQL</text>
+        <line x1="295" y1="108" x2="95"  y2="108" stroke="#475569" marker-end="url(#ar)"/><text x="195" y="100" text-anchor="middle">analysis + Decision Pack questions</text>
+        <line x1="95"  y1="146" x2="295" y2="146" stroke="#2563eb" marker-end="url(#ar)"/><text x="195" y="138" text-anchor="middle" fill="#2563eb">edit + "Send the Questions"</text>
+        <line x1="295" y1="174" x2="495" y2="174" stroke="#475569" marker-end="url(#ar)"/><text x="395" y="166" text-anchor="middle">question comment (@mention)</text>
+        <line x1="665" y1="212" x2="495" y2="212" stroke="#2e9d6f" marker-end="url(#ar)"/><text x="580" y="204" text-anchor="middle" fill="#2e9d6f">reply comment</text>
+        <line x1="295" y1="240" x2="495" y2="240" stroke="#475569" stroke-dasharray="5 3" marker-end="url(#ar)"/><text x="395" y="232" text-anchor="middle">poll: reply check · reminders when needed</text>
+        <line x1="295" y1="268" x2="95"  y2="268" stroke="#475569" marker-end="url(#ar)"/><text x="195" y="260" text-anchor="middle">replies surfaced for approval</text>
+        <line x1="95"  y1="306" x2="295" y2="306" stroke="#2563eb" marker-end="url(#ar)"/><text x="195" y="298" text-anchor="middle" fill="#2563eb">edit the scope + pick the approver</text>
+        <line x1="295" y1="334" x2="495" y2="334" stroke="#475569" marker-end="url(#ar)"/><text x="395" y="326" text-anchor="middle">Decision Pack comment (approval request)</text>
+        <line x1="665" y1="372" x2="495" y2="372" stroke="#2e9d6f" marker-end="url(#ar)"/><text x="580" y="364" text-anchor="middle" fill="#2e9d6f">"I approve" / revision</text>
+        <line x1="95"  y1="410" x2="295" y2="410" stroke="#2563eb" marker-end="url(#ar)"/><text x="195" y="402" text-anchor="middle" fill="#2563eb">pick teams + create</text>
+        <line x1="295" y1="438" x2="495" y2="438" stroke="#7c3aed" marker-end="url(#ar)"/><text x="395" y="430" text-anchor="middle" fill="#7c3aed">a work item per team (Improvement / Feature under an Epic)</text>
+        <line x1="295" y1="466" x2="495" y2="466" stroke="#475569" stroke-dasharray="5 3" marker-end="url(#ar)"/><text x="395" y="458" text-anchor="middle">US/Task + Prod Check monitoring · reminders</text>
+        <line x1="295" y1="504" x2="495" y2="504" stroke="#2e9d6f" marker-end="url(#ar)"/><text x="395" y="496" text-anchor="middle" fill="#2e9d6f">Request → Done + completion summary</text>
+        <line x1="295" y1="532" x2="665" y2="532" stroke="#475569" marker-end="url(#ar)"/><text x="480" y="524" text-anchor="middle">"Process Completed" notification</text>
+      </g>
+      <g font-size="10" fill="#94a3b8" font-weight="700">
+        <text x="8" y="84">1-2</text><text x="8" y="150">3</text><text x="8" y="216">4-5</text>
+        <text x="8" y="310">6-7</text><text x="8" y="414">8</text><text x="8" y="508">9</text>
+      </g>
+    </svg>
+    </div>
+    <div class="callout">Dashed arrows show <b>periodic background checks</b> (polling) — reply waiting, US/Task and
+    Prod Check monitoring cycle by themselves within working hours, even when the PM does nothing.</div>
+
+    <!-- ============ STEPS ============ -->
+    <div class="step-head" id="s1"><div class="bubble">1</div><h2>Analysis &amp; questions</h2></div>
+    <p><span class="role agent">AGENT</span> reads the request — description, the request fields you selected, work-item
+    comments and readable attachments (DOCX tables included; images are transcribed by the CLI) — then does two separate
+    things: it drafts the <b>Decision Pack</b> (8 sections) and it turns every real gap into a <b>question</b> for the
+    business team.</p>
+
+    <div class="callout"><b>Only the questions leave the panel at this step.</b> The scope is <i>not</i> sent yet —
+    it goes out for approval at steps 4–5, once the answers are in. Step 1 exists to get those answers, so the comment
+    the business team receives is deliberately short: the numbered questions plus the drafted workflow, nothing else.
+    The groundedness appendix is panel-only and is stripped from the outgoing comment.</div>
+
+    <h3>The three tabs</h3>
+    <div class="kv">
+      <div class="k">❓ Questions <i>(default)</i></div><div>What will actually be sent. Numbered, plain bullets — one
+        thing asked per bullet — plus any detected contradictions. This is the tab you review before pressing send.</div>
+      <div class="k">📋 Current Scope</div><div>The drafted Decision Pack as colored cards, with sub-tabs per section.
+        The <b>Workflow</b> section renders as numbered, arrowed steps and a mermaid flow diagram. Yours to read and
+        correct; the business team does not see it yet.</div>
+      <div class="k">🗂 More</div><div>Everything else: missing fields, the groundedness &amp; confidence appendix, the raw
+        model output, and the prompt preview for debugging.</div>
+    </div>
+    <p>Each tab carries a count badge, so you can see at a glance that there are, say, 7 questions and 2 contradictions
+    without opening anything.</p>
+
+    <ul>
+      <li><b>Pre-filling:</b> like a senior PM, the agent fills every field it can ground in the request. Inferred values
+        are prefixed with <b>💡</b> and must appear in the groundedness table. Where there is genuinely no data it does
+        <i>not</i> invent one — it writes <b>"insufficient data"</b> and raises the matching question instead.</li>
+      <li><b>The deadline:</b> §1 carries the requested due date. If the request does not state one, it becomes a
+        question — and once answered, the agent writes back which quarter it lands in.</li>
+      <li><b>Answers flow in progressively:</b> this draft is not final. As replies arrive (steps 2→4) the Decision Pack
+        and the workflow are recompiled around them.</li>
+      <li><b>While it runs:</b> analysis takes roughly 30–90 s and the panel shows <b>🧠 AI analyzing…</b> — the office
+        scene at the top shows the agent at the laptop with a live terminal bubble of what it is doing. Waiting is not
+        failure.</li>
+      <li><b>If the CLI is unreachable</b> the step fails with the actual error. Nothing is filled in by guesswork.</li>
+      <li>Three known fields (Request Title, Requester, Request ID) auto-fill, with no 💡.</li>
+      <li><b>Everything configurable now lives in ⚙️ Settings → 🧠 Analysis</b>: which data sources are scanned, the PM
+        rule set, the Decision Pack template itself and the prompt template. The prompt is built dynamically — your data
+        sources become the input and your template (however many sections you add) becomes the structure to fill.</li>
+    </ul>
+
+    <h3>✏️ Edit, or ✨ Edit with AI</h3>
+    <p>Every editable block has both. <b>Edit</b> opens the plain text editor. <b>Edit with AI</b> opens a chat drawer on
+    the right: say "merge questions 3 and 5", "ask about the mobile app too", "this is too formal" — the agent returns
+    the revised document, you preview the change and apply it. The revision arrives as one complete block, so a half-written
+    edit can never overwrite your document.</p>
+
+    <div class="kv"><div class="k">PM action</div><div>Review the ❓ Questions tab → from the round <b>⚡ action button</b> at the bottom right pick <span class="pill">✍️ Send the Questions to the Business Team</span></div>
+      <div class="k">Output</div><div>A questions comment on the request + a section where follow-ups can be added</div></div>
+
+    <div class="step-head" id="s2"><div class="bubble">2</div><h2>Awaiting replies</h2></div>
+    <p><span class="role agent">AGENT</span> checks the business team's replies periodically. Without a reply, and if the
+    PM enables it, it posts <b>automatic reminder</b> comments.</p>
+    <div class="kv">
+      <div class="k">Reminders</div><div>Toggleable; the <b>first-reminder delay</b>, <b>frequency</b> and <b>maximum count</b>
+        are configured in this step's ⚙️ panel (persistent). The first reminder fires after the configured delay, not immediately.</div>
+      <div class="k">PM action</div><div><span class="pill">🔔 Start/Pause Reminders</span> · <span class="pill">🔍 Check the Reply Now</span></div>
+    </div>
+
+    <div class="step-head" id="s3"><div class="bubble">3</div><h2>Review answers</h2></div>
+    <p><span class="role agent">AGENT</span> matches every incoming reply (initial + follow-up questions) to its question and
+    shows them <b>readably</b> in the panel. <span class="role pm">PM</span> reviews everything at once.</p>
+    <ul>
+      <li>Replies are shown bullet by bullet, question→answer matched.</li>
+      <li>Approval triggers the next step (the scope).</li>
+    </ul>
+    <div class="kv"><div class="k">PM action</div><div><span class="pill">Approve Replies</span> · if needed <span class="pill">Ask a Follow-up</span></div></div>
+
+    <div class="step-head" id="s4"><div class="bubble">4</div><h2>Scope (the Decision Pack)</h2></div>
+    <p><span class="role agent">AGENT</span> compiles the answers into the <b>REQUEST — DECISION PACK</b> template
+    (8 sections). The panel shows it as colored cards; the "Workflow" section renders as <b>numbered, arrowed steps</b>.</p>
+    <ul>
+      <li><span class="role pm">PM</span> can edit the scope with the <b>WYSIWYG editor</b> (no raw markdown asterisks).</li>
+      <li>When ready, pick the approver and send it to the business team.</li>
+    </ul>
+    <div class="kv"><div class="k">PM action</div><div><span class="pill">✏️ Edit</span> · <span class="pill">📨 Request Scope Approval</span> (pick a person)</div>
+      <div class="k">Output</div><div>An @mentioned Decision Pack comment to the business team, in the same style as the panel (colored headers + arrowed flow)</div></div>
+
+    <div class="step-head" id="s5"><div class="bubble">5</div><h2>Business sign-off</h2></div>
+    <p><span class="role biz">BUSINESS TEAM</span> replies to the scope with a board comment. <span class="role agent">AGENT</span> reads all comments and decides:</p>
+    <ul>
+      <li><b>Approval</b> ("I approve / we approve the scope / looks good" etc.): the approval is highlighted in the panel
+        with a <b>green banner + popup</b>; once the PM confirms, the flow moves to Step 6. It never advances automatically — PM confirmation is required.</li>
+      <li><b>Conditional approval / revision</b> ("approved <i>but</i> change X"): back to Step 4. The <b>intent</b> of the
+        feedback (add / remove / replace) is resolved and applied to the scope; <b>all comments</b> are read, not just the last one.</li>
+    </ul>
+    <div class="kv">
+      <div class="k">Reminders</div><div>Without an approval (and if the PM enables it) periodic approval reminders; they stop automatically once the approval arrives.</div>
+      <div class="k">PM action</div><div><span class="pill">✅ Business Team Approved</span> · <span class="pill">✏️ Request Revision</span> · <span class="pill">🔍 Check the Reply Now</span></div>
+    </div>
+    <div class="callout ok">The approved scope is appended under the request description (without deleting the existing text) with the
+    heading <b>"Decision Pack Approved by the Business Team"</b> (a single copy — idempotent).</div>
+
+    <div class="step-head" id="s6"><div class="bubble">6</div><h2>Work items</h2></div>
+    <p><span class="role agent">AGENT</span> <b>suggests the affected teams</b> from the approved scope — matched against <b>your own teams and their
+    descriptions</b> (Settings → Analysis → Who it suggests), plus generic hints such as web → a team named like
+    “frontend”, app → “mobile”, design → “design”. No team structure ships with the tool. <span class="role pm">PM</span>
+    picks and creates — <b>nothing opens automatically</b>.</p>
+    <ul>
+      <li><b>The work type is chosen at this step:</b> 🔨 <b>Improvement</b> (an independent work item per team — the fast
+        flow) or 🏛️ <b>Epic + Feature</b> (1 Epic from the request first, then a Feature per team under it — the project
+        structure; the US/Task hierarchy lives under the Features).</li>
+      <li>For every selected team the request is <b>copied</b> into a work item (images/attachments included).</li>
+      <li>Each work item's description: <b>🎯 team-specific to-dos</b> + a divider + <b>the full approved Decision Pack</b> + the original request.</li>
+      <li><b>Owner assignment is free text</b> — no directory search/suggestion; whatever you type is used
+        (<code>jane.doe</code> or <code>jane.doe@example.com</code>).</li>
+      <li><b>Assignee resolution order:</b> ① a full e-mail is used as-is · ② a bare handle is completed with
+        <code>ORG_EMAIL_DOMAIN</code> · ③ if the board does not recognize the identity, the handle is resolved to a real user via
+        <b>Identity search</b> and retried · ④ failing that, the work item is created <b>unassigned</b> — the flow never
+        breaks. Reminder comments always use the <code>@jane.doe</code> tag.</li>
+      <li><b>Team roster management</b> (add/delete/edit owners) also happens here — persistent.</li>
+    </ul>
+    <div class="kv"><div class="k">PM action</div><div>Review the suggested teams → <span class="pill">🔨 Confirm Selected Teams &amp; Create</span></div></div>
+
+    <div class="step-head" id="s7"><div class="bubble">7</div><h2>Stories &amp; tasks</h2></div>
+    <p><span class="role agent">AGENT</span> routinely checks that every work item (Improvement/Feature) has a <b>User Story</b>,
+    every US a <b>Task</b>, and whether they have reached <b>Done</b>.</p>
+    <ul>
+      <li>Missing (no US/Task) → an "open work items" reminder to the owner.</li>
+      <li>US/Tasks complete but the work item not yet at Prod Check → a "move to Prod Check" reminder.</li>
+      <li>Reminder frequency/count/first delay are configured here (persistent).</li>
+      <li>Once all work items' work completes, the flow advances to Step 8 automatically.</li>
+    </ul>
+    <div class="kv"><div class="k">PM action</div><div><span class="pill">🔍 Check Now</span> · <span class="pill">🔔 Start/Configure Reminders</span> · per card <span class="pill">🔔 Remind the Owner</span></div></div>
+
+    <div class="step-head" id="s8"><div class="bubble">8</div><h2>Production check</h2></div>
+    <p><span class="role agent">AGENT</span> monitors all work item states. The closure rule depends on <b>the work type chosen at Step 6</b>:</p>
+    <ul>
+      <li><b>🔨 Improvement mode:</b> the development teams move their improvements to the <b>Prod Check</b> state.
+        Once <b>all</b> are at Prod Check the PM is asked "set the request to Done?". Even with US/Tasks Done, if the state is
+        not Prod Check the owner gets a "move to Prod Check" reminder.</li>
+      <li><b>🏛️ Epic + Feature mode:</b> the features' state is <b>not awaited</b> — real people (POs) open the US/Tasks;
+        the condition is <b>all features' US + Tasks Done</b>. When met, the PM is first asked
+        <span class="pill">🏛️ Set the Epic to Done</span>; the agent sets the Epic to Done on the board, then immediately requests
+        the <b>Request closure confirmation</b>.</li>
+      <li>Every work item's current state shows as a summary + cards.</li>
+      <li>The "states counted as Prod Check" and the <b>check frequency</b> are configurable at this step.</li>
+    </ul>
+    <div class="kv"><div class="k">PM action</div><div><span class="pill">🔍 Check Now</span> · (epic mode) <span class="pill">🏛️ Set the Epic to Done</span> · <span class="pill">🏁 Set the request to Done</span></div></div>
+
+    <div class="step-head" id="s9"><div class="bubble">9</div><h2>Close</h2></div>
+    <p>With PM confirmation, <span class="role agent">AGENT</span> sets the request to <b>Done</b> and completes the process:</p>
+    <ul>
+      <li><b>Completion summary:</b> the teams involved, the Epic/work items created + links, the total duration (start→end),
+        and the approved Decision Pack.</li>
+      <li><b>Business notification:</b> a "Process Completed" comment is posted on the request for the requester (idempotent — once).</li>
+    </ul>
+
+    <!-- ============ ADMINISTRATION ============ -->
+    <h2 id="settings">Settings &amp; Configuration</h2>
+    <table>
+      <tr><th>Field</th><th>Where</th><th>Description</th></tr>
+      <tr><td>Organization &amp; Project</td><td>⚙️ Settings</td><td>Your board's organization and project. Saved to <code>.env</code> — no restart needed.</td></tr>
+      <tr><td>Access token (PAT)</td><td>⚙️ Settings</td><td>A token with Work Items (Read, write &amp; manage) + Identity (Read) scopes. Verified via "Test &amp; Save" and written to <code>.env</code>.</td></tr>
+      <tr><td>E-mail domain</td><td><code>.env</code> → <code>ORG_EMAIL_DOMAIN</code></td><td>Short owner handles like <code>jane.doe</code> are completed with this domain.</td></tr>
+      <tr><td>WIQL query</td><td>+ Analyze → Board query (or Requests → Board query)</td><td>The query the requests come from. Saved; the entire flow runs on the requests it returns.</td></tr>
+      <tr><td>Any hand-set setting, by asking</td><td>✨ Just ask (bottom right, or the Settings header)</td><td>Chat; see each change as before → after; Apply.</td></tr>
+      <tr><td>Comment voice</td><td>⚙ Settings → <b>Comments</b></td><td>AI assistant or you, friendly or formal, an optional sign-off — with a live preview.</td></tr>
+      <tr><td>Engine connection</td><td>⚙ Settings → <b>Connection</b> (header → Setup)</td><td>Test the local Claude Code CLI and pick the model every analysis uses. Board organization / project / PAT sit in the same tab. There is no API key. Details: <a href="#ai-connect">Connect the engine</a>.</td></tr>
+      <tr><td>Decision Pack template</td><td>⚙️ Settings</td><td>Add/remove/reorder the template (default 8 sections — extensible). Used as the structure to fill in the Step 1 analysis; later-added sections join the prompt automatically (persistent).</td></tr>
+      <tr><td>Analysis settings</td><td>⚙️ Settings → <b>🧠 Analysis</b></td><td>Request data sources to scan (description / attachments / Request fields / work-item comments), the PM rule set, the agent system prompts and the prompt template. <b>🔍 Prompt Preview (Debug)</b> shows the request going to the CLI (JSON) next to the input it read — diagnose missing data here. The prompt is generated from these settings plus the Decision Pack template. Persistent.</td></tr>
+      <tr><td>Agent rule sets &amp; system prompts</td><td>⚙️ Settings → <b>🧠 Analysis</b></td><td>Each agent's rules are listed as editable cards. The <code>CORE RELIABILITY RULES</code> block is a code constant re-injected at prompt-build time — emptying the rule list or writing a fully custom template cannot remove it.</td></tr>
+      <tr><td>Team roster &amp; owners</td><td>Step 6</td><td>Add/delete teams, assign owners (free text — assignee + @mention). Persistent.</td></tr>
+      <tr><td>Work type (Improvement / Epic+Feature)</td><td>Step 6</td><td>Chosen per request; in Epic mode the US/Task tracking and the closure rule run per Feature.</td></tr>
+      <tr><td>Reply reminders</td><td>Settings → Automation</td><td>First delay, frequency, maximum count, working hours.</td></tr>
+      <tr><td>US/Task reminders</td><td>Settings → Automation</td><td>First delay (days), frequency (days), maximum.</td></tr>
+      <tr><td>Prod Check monitoring</td><td>Settings → Automation · Workflow</td><td>Check frequency (Automation); the states counted as "Prod Check" and "Done" (Workflow).</td></tr>
+      <tr><td>Work item types</td><td>⚙ Settings → Workflow</td><td>Which type is a request, which is opened per team, the umbrella + child for project mode, stories and tasks. Read from your board.</td></tr>
+    </table>
+
+    <h2 id="analysis-v2">Analysis Engine — Prompt Template v2 (final)</h2>
+    <p>The Step 1 analysis runs on a hardened prompt pipeline built for <b>groundedness</b> (hallucination protection)
+    and complete, structured output:</p>
+    <div class="kv">
+      <div class="k">4-section output</div><div>In order: <b>❓ QUESTIONS</b> (for the business team) →
+        <b>⚠️ DETECTED CONTRADICTIONS</b> (disagreements between sources, each with a clarification question) →
+        <b>📋 MISSING FIELDS</b> → <b>📄 DECISION PACK</b> (every template section pre-filled from request data).</div>
+      <div class="k">Core reliability rules</div><div>A <b>fixed, non-removable</b> "CORE RELIABILITY RULES" block is
+        injected into every prompt from code — it stays even if the PM writes a custom prompt or deletes all their rules.
+        Content: every claim is sourced from request data (inferences marked 💡); the model's world knowledge is SECONDARY;
+        on a source conflict both sides are written and moved to Contradictions; significant claims carry parenthesized
+        citations (<code>(Board: field)</code>, <code>(Comment: author date)</code>, <code>(Attachment: doc §)</code>);
+        uncertain details get an explicit "cannot verify" admission; numbers/dates/names are taken verbatim.
+        <b>Producing URLs/external web sources is FORBIDDEN</b> — the tool does no web verification; any link not present
+        in the request data counts as a hallucination.</div>
+      <div class="k">Input pipeline</div><div>Description + selected request fields + <b>DOCX attachments (tables included</b> —
+        inserted in document order as "📊 TABLE:" markdown tables) + <b>board comments</b> (chronological, author+date,
+        toggleable in Analysis Settings) + <b>image content</b> (each image is written to a temp file and
+        transcribed by the CLI's own Read tool, then appended to the prompt as text; per-image manual PM notes as a
+        last resort).</div>
+      <div class="k">Strict flow format</div><div>Every §10 step must match the pattern:
+        <code>N. **Actor** → **System** → description (≥15 chars)</code>. Plus a <b>defensive parser layer</b>
+        (mirrored in Python + JS): malformed/truncated lines are glued to the previous step and renumbered —
+        a broken step like "3. System →" can never render in the panel.</div>
+      <div class="k">Diagrams</div><div>The model emits <b>exactly one</b> <code>```mermaid</code> flowchart under the flow
+        (rendered in-panel with mermaid.js + <b>⬇ Download PNG</b>; goes to the board as a code block). After analysis,
+        <code>scripts/swimlane_export.py</code> (matplotlib, optional) also draws a <b>swimlane PNG</b> with a pastel lane
+        per actor (solid arrow=progress, dashed=condition/return, Request ID in the header) — shown at step 1 in the panel.</div>
+      <div class="k">Groundedness table</div><div>The Decision Pack ends with a
+        <b>"### 📊 APPENDIX: Groundedness &amp; Confidence Assessment"</b> table:
+        <code>| Claim | Source | Score 1-10 | Status |</code>. 9-10 = verbatim in the source · 6-8 = strong inference ·
+        3-5 = weak inference · 1-2 = cannot verify (asked the business team). <b>Every 💡 value must have a row.</b></div>
+      <div class="k">Test criteria</div><div><code>scripts/test_analysis_pipeline.py</code> (offline + <code>--live &lt;Request&gt;</code>):
+        ① the core block is present even with empty PM rules · ② attachment tables reach the prompt as markdown and no false
+        "the tables are empty" question is asked · ③ the 4 sections appear in order · ④ every flow step matches the regex,
+        no broken steps · ⑤ exactly one mermaid block + a swimlane PNG produced · ⑥ every 💡 has a table row ·
+        ⑦ no fabricated URLs/external sources in the output.</div>
+    </div>
+
+    <h2 id="mechanisms">Key Mechanisms</h2>
+    <h3>Read-only step navigation</h3>
+    <p>A Request always stays <b>on its proper step</b>; you cannot jump to a previous/next step and act there. Clicking a step
+    in the flow bar opens it <b>gray, read-only</b>: past steps show "what was done", upcoming steps "what will happen",
+    but no button works. <span class="pill">↩ Back to the active step</span> returns to the current step.</p>
+    <h3>Smart revisions (add / remove / replace)</h3>
+    <p>When the business team says "add this to section X" / "remove that" / "B instead of A", the agent resolves the
+    <b>intent</b> and applies it to the right section: add → the old content is kept and a new item appended; remove → the
+    matching line is struck through. All feedback is read every time and applied <b>idempotently</b> (re-running never
+    piles up items).</p>
+    <h3>What happens when the engine is down</h3>
+    <p>Nothing is faked. If the Claude Code CLI cannot be reached, the step that needed it <b>fails visibly</b> — the
+    panel shows the real error, the log records <code>analysis_failed</code>, and the Decision Pack stays empty rather
+    than being filled by keyword matching. Fix the connection (<a href="#ai-connect">Connect the engine</a>) and press
+    <span class="pill">🔁 Re-analyze</span>; everything else about the request — its step, its history, its work items — is
+    untouched and resumes where it was. The mechanical parts of the flow (board polling, reminders, state reads) never
+    needed the engine and keep running.</p>
+
+    <h2 id="power">Starting and stopping</h2>
+    <div class="kv">
+      <div class="k">Start</div><div>Double-click <b>BR Agent</b> on your desktop (or <code>START.command</code> / <code>START.bat</code>).
+        A Terminal window opens and stays open while the agent runs — that window <i>is</i> the agent.</div>
+      <div class="k">⏻ Power button</div><div>Top right, next to ⚙. It opens two choices:<br>
+        <b>Restart</b> — back in a few seconds, right where you left off; the page reloads by itself.<br>
+        <b>Shut down</b> — saves everything and stops the agent. The tab says so; you can close it.</div>
+      <div class="k">Other ways to stop</div><div>Close the Terminal window, or press <code>Ctrl+C</code> in it. Your settings and
+        tracked requests are saved either way.</div>
+      <div class="k">While it is off</div><div>Nothing runs: no reminders, no polling. Requests simply wait on their step
+        and continue when you start it again.</div>
+    </div>
+
+    <h2 id="privacy">Privacy &amp; security</h2>
+    <div class="kv">
+      <div class="k">Stays on your machine</div><div>Your organization, project and token live in <code>.env</code>; settings and tracked
+        requests in <code>settings.json</code>. Both are readable by your user only and are never part of the project files you
+        downloaded. The token is shown masked (last 4 characters).</div>
+      <div class="k">Only you can open it</div><div>The panel listens on this computer only (<code>127.0.0.1</code>). Every call needs a
+        random access key that only your launcher has. Other programs, other accounts on the computer and other websites
+        get nothing. A tab opened without the key says <i>"Open BR Agent from its shortcut"</i>; it never asks for your token.</div>
+      <div class="k">The token goes one place</div><div>It is sent only to your own board — attachments included. A link in a request
+        that points anywhere else is skipped.</div>
+      <div class="k">The engine cannot act</div><div>Request text is written by other people, so it is treated as untrusted: the
+        Claude Code CLI runs with <b>no tools</b> (it cannot open files or run commands), from an empty folder. It can only
+        read the prompt and write text.</div>
+      <div class="k">No telemetry</div><div>Nothing is sent anywhere else. The only outside file the panel loads is the diagram library,
+        pinned and integrity-checked.</div>
+    </div>
+
+    <h2 id="quality">Quality checks</h2>
+    <div class="kv">
+      <div class="k">Every analysis is checked</div><div>Before step 1 shows anything, the agent checks the answer: the questions are
+        there, the Decision Pack is there, and it contains <b>no link that was not in the request</b> (it does no web lookups, so
+        such a link would be invented). If the check fails, the agent asks once more with the problem spelled out; if it fails
+        again, step 1 shows the reason and nothing is posted.</div>
+      <div class="k">Quality notes</div><div>Smaller findings — a missing confidence table, fewer sections than your template —
+        appear as a <span class="pill">⚠ quality note</span> chip on step 1. Hover it to read them. They never block you.</div>
+      <div class="k">Engine calls</div><div><b>⚙ Settings → Data → Engine calls</b> lists every call the agent made to the CLI: which
+        step, how long, ok or not, with typical (p50) and slow (p95) timings. Only this metadata is kept, in
+        <code>logs/llm-calls.jsonl</code> on your machine — never the request text or the answer.</div>
+      <div class="k">Evals</div><div>For people changing the prompt: <code>python3 scripts/eval_analysis.py --live</code> runs a set of
+        made-up requests through your CLI and scores what a good analysis must do — ask about the real gaps, catch the
+        contradictions, ignore instructions hidden in the request. Compare the score before and after a change.</div>
+    </div>
+
+    <h2 id="faq">Tips &amp; FAQ</h2>
+    <ul>
+      <li><b>Step 1 shows an error instead of a Decision Pack:</b> the engine is not reachable. Open <b>⚙ Settings → Connection</b> →
+        <i>Test connection</i>; if it is red, run <code>claude -p "hello"</code> in a real Terminal and sign in again
+        (<a href="#ai-connect">Connect the engine</a>). Then <span class="pill">🔁 Re-analyze</span>. The agent reads the
+        attachments (Word / PDF / TXT) and fills every Decision Pack field like a senior PM; where the data is not there
+        it writes "insufficient data" and raises the question instead of inventing a value.</li>
+      <li><b>"AI analyzing…" takes long:</b> normal — a full fill also reads the attachments and can take ~30–90 s.
+        Watch the office scene at the top: the terminal bubble next to the laptop prints what the agent is doing right
+        now. When it finishes, the ❓ Questions tab appears by itself.</li>
+      <li><b>The Request is not advancing?</b> Use <span class="pill">🔍 Check Now</span> on the relevant step to read fresh state from the board.</li>
+      <li><b>The assignee stays empty:</b> the person you typed could not be found on the board — type the <b>full e-mail</b> or set
+        <code>ORG_EMAIL_DOMAIN</code> in <code>.env</code>. Even when the identity cannot be resolved, the work item is
+        created unassigned (a ⚠️ hits the log) and the flow continues.</li>
+      <li><b>The approval was not detected:</b> the business team's comment must contain a clear approval statement;
+        re-evaluate with "Check the Reply Now".</li>
+      <li><b>No fear of duplicates:</b> the approval snapshot, the notification comment and the revisions are idempotent.</li>
+    </ul>
+
+    <footer>
+      BR Agent · Request Automation Dashboard · This guide opens from the 📖 <b>Guide</b> button inside the app.
+    </footer>
+  </main>
+</div>
+</body>
+</html>

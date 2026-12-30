@@ -1,0 +1,10 @@
+# The analysis engine is the local Claude Code CLI — no AI SDK is needed here.
+# Minimum versions carry the known security fixes (requests: cert-verify and .netrc leaks;
+# pypdf: crafted-PDF loops and memory blow-ups); the upper bound keeps a new major version
+# (possible breaking changes) out until it has been tried. All of these run on Python 3.9+.
+requests>=2.32.4,<3
+pypdf>=6.0.0,<7
+python-docx>=1.1.2,<2
+
+# Optional — swimlane PNG diagram (scripts/swimlane_export.py); without it the feature is silently skipped
+# matplotlib

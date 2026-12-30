@@ -1,0 +1,37 @@
+{
+  "id": "store-pickup",
+  "title": "Store pickup slot booking",
+  "requester": "Noah Bennett",
+  "description": "Customers who choose store pickup should be able to book a 1-hour pickup slot during checkout. Stores set their own capacity per slot. Web and app.",
+  "attachments": [
+    {
+      "name": "Scope.txt",
+      "text": "In scope: slot picker in checkout (web and app), store capacity settings in the store admin, confirmation email with the slot.\nOut of scope: home delivery slots."
+    }
+  ],
+  "comments": [],
+  "expect": {
+    "must_ask": [
+      [
+        "capacity",
+        "full",
+        "no slot",
+        "overbook",
+        "unavailable"
+      ],
+      [
+        "change",
+        "cancel",
+        "miss",
+        "late",
+        "reschedul"
+      ]
+    ],
+    "must_flag_contradiction": [],
+    "forbidden_patterns": [],
+    "min_questions": 3,
+    "max_questions": 14,
+    "max_contradictions": 1
+  },
+  "_note": "Fictional test case. Company, people and requests are made up."
+}

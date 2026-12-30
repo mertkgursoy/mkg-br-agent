@@ -1,0 +1,37 @@
+{
+  "id": "gift-wrapping",
+  "title": "Gift wrapping option at checkout",
+  "requester": "Daniel Reed",
+  "description": "Customers ask for gift wrapping. Add an option at checkout with a small fee and a gift message.",
+  "attachments": [
+    {
+      "name": "Notes.txt",
+      "text": "Gift message: maximum 200 characters. Wrapping is done at the central warehouse only."
+    }
+  ],
+  "comments": [],
+  "expect": {
+    "must_ask": [
+      [
+        "fee",
+        "price",
+        "cost",
+        "charge"
+      ],
+      [
+        "store",
+        "warehouse",
+        "pickup",
+        "delivery",
+        "which orders",
+        "eligible"
+      ]
+    ],
+    "must_flag_contradiction": [],
+    "forbidden_patterns": [],
+    "min_questions": 3,
+    "max_questions": 14,
+    "max_contradictions": 2
+  },
+  "_note": "Fictional test case. Company, people and requests are made up."
+}
